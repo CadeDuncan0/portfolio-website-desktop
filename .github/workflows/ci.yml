@@ -30,12 +30,11 @@ jobs:
         uses: actions/checkout@v4
 
       # Step 2 — Install Node.js and enable npm caching.
-      # node-version '22' matches the win7-web-os template baseline
-      # (v20.x has known memory-leak issues).
+      # node-version '26' matches package.json engines and Vercel's Node 26 runtime.
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26'
           cache: 'npm'
 
       # Step 3 — Install dependencies deterministically.
